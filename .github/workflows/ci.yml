@@ -48,7 +48,7 @@ jobs:
 
       # - Push (next step)
 
-    backend:
+     backend:
     runs-on: ubuntu-latest
     steps:
       - name: Checkout Code
@@ -85,6 +85,3 @@ jobs:
           context: ./backend
           push: true
           tags: ${{ vars.DOCKERHUB_USERNAME }}/devboard-backend:latest
-          
-
-  

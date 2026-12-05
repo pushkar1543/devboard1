@@ -39,7 +39,7 @@ jobs:
           username: ${{ vars.DOCKERHUB_USERNAME }}
           password: ${{ secrets.DOCKERHUB_TOKEN }}
 
-      - - name: Docker build and push
+      - name: Docker build and push
         uses: docker/build-push-action@v7
         with:
           context: ./frontend

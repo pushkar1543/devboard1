@@ -1,28 +1,42 @@
-# Goal build the image for DevBoard Frontend and Push to Docker Hub
+# Goal: run lint and tests on frontend,
+# then Push the images to DockerHub
 name: CI
 
 on:
   push:
-    branches: [master]  
- 
+    branches: [master]
+
 jobs:
-  build-and-push:
+  frontend:
+    # Github runner
     runs-on: ubuntu-latest
     steps:
-      - name: Checkout code
+      - name: Checkout Code
         uses: actions/checkout@v7
 
-      - name: Set up Docker Buildx
-        uses: docker/setup-buildx-action@v4
-
-      - name: Docker login
-        uses: docker/login-action@v4
+      - name: Setup NodeJs
+        uses: actions/setup-node@v6
         with:
-          username: ${{ vars.DOCKERHUB_USERNAME }}
-          password: ${{ secrets.DOCKERHUB_TOKEN }}
+          node-version: '20'
+          cache: npm
+          cache-dependency-path: frontend/package-lock.json
 
-      - name: Build and push
-        uses: docker/build-push-action@v7
-        with:
-          push: true
-          tags: ${{ vars.DOCKERHUB_USERNAME }}/devboard-fe-master:latest
+      - name: Install npm Packages
+        run: npm install
+        working-directory: frontend
+
+      - name: Run Linter
+        run: npm run lint
+        working-directory: frontend
+
+      - name: Run Tests
+        run: npm run test
+        working-directory: frontend
+      # - Push:
+  # backend:
+  #    step:
+         - Lint:
+         - Test:
+         - build:
+         - Push:
+

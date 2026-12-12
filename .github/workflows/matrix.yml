@@ -3,6 +3,8 @@ name: Go Linter
 
 on:
   workflow_dispatch:
+  schedule:
+    - cron: '5 1 * * *'   # 01:05 UTC = 6:35 AM IST, every day
 
 jobs:
     code-format:
@@ -27,4 +29,4 @@ jobs:
 
             - name: Run Go Vet
               run: go vet ./...
-              working-directory: backe
+              working-directory: backend

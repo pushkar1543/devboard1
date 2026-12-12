@@ -33,9 +33,9 @@ export function DashboardPage() {
               workspace overview
             </span>
           </div>
-          <h1 className="text-[30px] font-semibold leading-none tracking-[-0.6px]">Good to see you, Shubham.</h1>
+          <h1 className="text-[30px] font-semibold leading-none tracking-[-0.6px]">Good to see you, Pushkar Sonawane.</h1>
           <p className="text-[14px] text-ink-600 dark:text-ink-400 mt-2">
-            HELLO DOSTO
+            This is my first CICD Pipeline
           </p>
         </div>
         {firstId && (
